@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>习惯构建器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>⏳ 习惯构建器</h1>
+      <nav class="tabs">
+        <button class="tab active" data-tab="builder">📐 习惯构建</button>
+        <button class="tab" data-tab="tracker">✅ 习惯追踪</button>
+        <button class="tab" data-tab="stats">📊 习惯统计</button>
+      </nav>
+    </header>
+    <main>
+      <!-- ===== 习惯构建 Tab ===== -->
+      <section id="tab-builder" class="tab-content active">
+        <div class="builder-form">
+          <h2>新增场景条目</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="scene-time">⏰ 时间</label>
+              <input type="time" id="scene-time" value="07:00">
+            </div>
+            <div class="form-group">
+              <label for="scene-name">📍 场景名称</label>
+              <input type="text" id="scene-name" placeholder="如：起床、通勤地铁">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="scene-actions">🎯 执行动作（用逗号分隔）</label>
+            <textarea id="scene-actions" rows="2" placeholder="如：喝水, 引体向上, 练声"></textarea>
+          </div>
+          <button id="btn-add-scene" class="btn primary">➕ 添加条目</button>
+        </div>
+        <div id="scene-list" class="scene-list"></div>
+      </section>
+
+      <!-- ===== 习惯追踪 Tab ===== -->
+      <section id="tab-tracker" class="tab-content">
+        <div class="tracker-header">
+          <h2>今日追踪</h2>
+          <span id="today-display" class="today-display"></span>
+        </div>
+        <div id="tracker-content" class="tracker-content"></div>
+      </section>
+
+      <!-- ===== 习惯统计 Tab ===== -->
+      <section id="tab-stats" class="tab-content">
+        <div class="stats-nav">
+          <button id="btn-prev-month" class="btn small">‹</button>
+          <h2 id="month-display"></h2>
+          <button id="btn-next-month" class="btn small">›</button>
+        </div>
+        <div id="calendar" class="calendar"></div>
+        <div class="calendar-legend">
+          <span>少</span>
+          <span class="legend-cell rate-0"></span>
+          <span class="legend-cell rate-25"></span>
+          <span class="legend-cell rate-50"></span>
+          <span class="legend-cell rate-75"></span>
+          <span class="legend-cell rate-100"></span>
+          <span>多</span>
+        </div>
+        <div id="action-stats" class="action-stats"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Edit Modal ===== -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ 编辑场景条目</h2>
+        <button id="btn-close-modal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-time">⏰ 时间</label>
+            <input type="time" id="edit-time">
+          </div>
+          <div class="form-group">
+            <label for="edit-name">📍 场景名称</label>
+            <input type="text" id="edit-name" placeholder="如：起床、通勤地铁">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-actions">🎯 执行动作（用逗号分隔）</label>
+          <textarea id="edit-actions" rows="2" placeholder="如：喝水, 引体向上, 练声"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-edit" class="btn cancel">取消</button>
+        <button id="btn-save-edit" class="btn primary" style="width:auto">💾 保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
